@@ -43,6 +43,7 @@ html,
 body,
 #root {
   height: 100%;
+  height: 100dvh;
   margin: 0;
 }
 
@@ -52,10 +53,14 @@ body {
   color: var(--text);
   direction: ltr;
   overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .app {
   height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
   max-width: 960px;
   margin: 0 auto;
   position: relative;
@@ -63,6 +68,8 @@ body {
   border-inline: 1px solid var(--border);
   display: flex;
   flex-direction: column;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .app-stage {
@@ -918,7 +925,10 @@ body {
   }
 
   .locker-folder-title {
-    font-size: 0.82rem;
+    font-size: 0.74rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   .locker-folder-desc {
@@ -935,12 +945,18 @@ body {
     align-items: stretch;
     gap: 0.35rem;
     padding-top: 0;
+    flex-shrink: 0;
   }
 
   .locker-enter-btn,
   .locker-enter-btn:hover {
     width: 100%;
+    min-height: 2.75rem;
     padding: 0.65rem 0.85rem;
+  }
+
+  .locker-footer {
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px));
   }
 
   .locker-footer span:last-child {
@@ -10611,7 +10627,8 @@ body {
   color: inherit;
   font-family: inherit;
   text-align: left;
-  background: rgba(16, 20, 28, 0.92);
+  background: rgba(12, 16, 22, 0.96);
+  backdrop-filter: blur(14px);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   animation: dphone-drop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -11086,5 +11103,310 @@ body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
+/* —— Mobile / real-phone polish —— */
+@media (max-width: 720px) {
+  .overlay-panel {
+    padding: 0.65rem 0.55rem max(0.65rem, env(safe-area-inset-bottom, 0px));
+  }
 
+  .panel-header {
+    margin-bottom: 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .panel-header h3 {
+    font-size: 1rem;
+  }
+
+  .game-dock,
+  .hub-dock {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .game-dock .toolbar,
+  .hub-dock .toolbar,
+  .toolbar {
+    gap: 0.35rem;
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+  }
+
+  .tool-btn {
+    min-width: 0;
+    flex: 1 1 0;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.68rem;
+  }
+
+  .tool-icon {
+    font-size: 1.25rem;
+  }
+
+  .ad-banner {
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .map-panel .map-viewport {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .map-pan-layer {
+    min-width: 480px;
+    min-height: 336px;
+  }
+
+  .map-zoom-controls {
+    top: 0.45rem;
+    right: 0.45rem;
+    gap: 0.3rem;
+  }
+
+  .map-zoom-btn {
+    width: 2.45rem;
+    height: 2.45rem;
+    font-size: 1.2rem;
+  }
+
+  .map-pan-controls {
+    display: none;
+  }
+
+  .map-marker-html-pin {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .map-marker-html-code {
+    font-size: 0.68rem;
+  }
+
+  .map-mission-banner {
+    margin: 0 0 0.45rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .map-hint {
+    margin: 0.4rem 0 0;
+    font-size: 0.72rem;
+  }
+
+  .hub-screen--noir .hub-dossier-title,
+  .hub-screen--locker .hub-dossier-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rules-screen--log {
+    padding: 0.45rem max(0.45rem, env(safe-area-inset-right, 0px))
+      max(0.45rem, env(safe-area-inset-bottom, 0px))
+      max(0.45rem, env(safe-area-inset-left, 0px));
+  }
+
+  .rules-screen--log .rules-panel {
+    width: min(100%, 26rem);
+    max-width: 100%;
+  }
+
+  .sms-modal,
+  .call-modal {
+    max-width: calc(100vw - 1.25rem);
+  }
+}
+
+/* Nested phone → immersive handset on real phones */
+@media (max-width: 520px) {
+  .dphone-stage {
+    gap: 0;
+    padding: 0;
+    background: #050608;
+    backdrop-filter: none;
+  }
+
+  .dphone-stage > .dphone {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    filter: none;
+    overflow: hidden;
+  }
+
+  .dphone-stage .dphone-side {
+    display: none;
+  }
+
+  .dphone-stage .dphone-glass {
+    padding: 0;
+    border-radius: 0;
+    background: #050608;
+    box-shadow: none;
+  }
+
+  .dphone-stage .dphone-screen {
+    border-radius: 0;
+  }
+
+  .dphone-stage .dphone-punch {
+    top: max(10px, env(safe-area-inset-top, 0px));
+  }
+
+  .dphone-stage .dphone-status {
+    padding-top: max(0.55rem, calc(env(safe-area-inset-top, 0px) + 0.2rem));
+  }
+
+  .dphone-stage .dphone-dismiss,
+  .dphone-dismiss {
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    bottom: max(0.55rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+    transform: translateX(-50%);
+    min-height: 2.5rem;
+    padding: 0.55rem 1.1rem;
+    background: rgba(8, 10, 14, 0.88);
+    backdrop-filter: blur(10px);
+  }
+
+  .dphone-stage .dphone-composer {
+    padding-bottom: max(1.35rem, calc(env(safe-area-inset-bottom, 0px) + 3.4rem));
+  }
+
+  .dphone-stage .dphone-lock,
+  .dphone-stage .dphone-home {
+    padding-bottom: max(1.6rem, calc(env(safe-area-inset-bottom, 0px) + 3.6rem));
+  }
+
+  .dphone-stage .dphone-gesture {
+    bottom: max(10px, calc(env(safe-area-inset-bottom, 0px) + 3.15rem));
+  }
+
+  .dphone-stage .dphone-headsup {
+    top: max(2rem, calc(env(safe-area-inset-top, 0px) + 1.6rem));
+  }
+
+  .overlay-panel {
+    padding: 0.55rem 0.4rem max(0.55rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .backpack-evidence-chip,
+  .scene-clue-chip {
+    touch-action: manipulation;
+  }
+}
+
+/* Touch phones: drag the map; hide arrow pad that steals space */
+@media (hover: none), (pointer: coarse) {
+  .map-pan-controls {
+    display: none;
+  }
+
+  .map-marker-html-pin {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .map-zoom-btn,
+  .map-legend-toggle {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .tool-btn,
+  .locker-folder,
+  .locker-enter-btn,
+  .dphone-chip,
+  .dphone-app,
+  .map-marker-html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* Short phones (SE / landscape browser chrome) */
+@media (max-width: 720px) and (max-height: 720px) {
+  .dphone-stage:not(:has(.dphone-screen--camera)) > .dphone {
+    height: min(100%, calc(100% - 0.1rem));
+  }
+
+  .hub-screen--noir .desk-phone-scale,
+  .hub-screen--locker .desk-phone-scale {
+    --desk-phone-h: 142px;
+  }
+
+  .hub-screen--locker .desk-phone-label {
+    font-size: 0.62rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .map-hint {
+    display: none;
+  }
+
+  .map-mission-banner {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.45rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .dphone-stage {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.35rem max(0.45rem, env(safe-area-inset-right, 0px)) 0.35rem
+      max(0.45rem, env(safe-area-inset-left, 0px));
+    background: rgba(4, 6, 10, 0.72);
+  }
+
+  .dphone-stage > .dphone {
+    flex: 0 1 auto;
+    height: 100%;
+    width: auto;
+    max-width: min(42vh, 18rem);
+    aspect-ratio: 9 / 19.5;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  }
+
+  .dphone-stage .dphone-side {
+    display: block;
+  }
+
+  .dphone-stage .dphone-glass {
+    padding: 7px;
+    border-radius: 32px;
+    background: linear-gradient(160deg, #eceff3 0%, #8b9098 8%, #2a2e35 20%, #0c0e12 70%, #3a3e46 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .dphone-stage .dphone-screen {
+    border-radius: 26px;
+  }
+
+  .dphone-dismiss {
+    position: static;
+    transform: none;
+    align-self: center;
+    writing-mode: horizontal-tb;
+  }
+
+  .game-dock .toolbar,
+  .hub-dock .toolbar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .tool-btn span:not(.tool-icon):not(.tool-badge) {
+    display: none;
+  }
+}
 
