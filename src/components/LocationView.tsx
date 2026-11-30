@@ -198,7 +198,7 @@ export function LocationView() {
         className="location-bar"
         aria-label={`${meta.name}${hudTitle !== meta.name ? `, ${hudTitle}` : ''}. ${placeStatus}`}
       >
-        <BackButton onClick={goBack} label="В кабинет" />
+        <BackButton onClick={goBack} label="Кабинет" />
         <div className="location-bar-copy">
           <p className="location-hud-kicker">
             {hudKicker}
@@ -214,7 +214,7 @@ export function LocationView() {
           onClick={() => openPanel('map')}
           aria-label="На карту"
         >
-          На карту →
+          Карта
         </button>
       </header>
 

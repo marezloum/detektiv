@@ -272,7 +272,7 @@ export function DialogueView() {
       <div className="dialogue-vignette" aria-hidden />
       {isDossier ? (
         <header className="location-bar" aria-label={dossierPlaceName}>
-          <BackButton onClick={handleDossierLeavePlace} label="К месту" />
+          <BackButton onClick={handleDossierLeavePlace} label="Место" />
           <div className="location-bar-copy">
             <p className="location-hud-kicker">Место</p>
             <h2 className="location-hud-title">{dossierPlaceName}</h2>
@@ -284,7 +284,7 @@ export function DialogueView() {
             onClick={() => openPanel('map')}
             aria-label="На карту"
           >
-            На карту →
+            Карта
           </button>
         </header>
       ) : (
